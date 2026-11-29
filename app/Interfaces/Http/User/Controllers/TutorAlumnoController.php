@@ -73,7 +73,15 @@ class TutorAlumnoController extends Controller
         foreach ($vinculos as $vinculo) {
             $tutor = $this->tutorRepository->findById($vinculo->tutorId());
             if ($tutor !== null) {
-                $tutores[] = new TutorResource($tutor);
+                $tutores[] = array_merge(
+                    (new TutorResource($tutor))->resolve(),
+                    [
+                        'vinculo_id'           => $vinculo->id()->value(),
+                        'relationship'         => $vinculo->relationship()->value,
+                        'otra_relacion'        => $vinculo->otraRelacion(),
+                        'codigo_institucional' => $vinculo->codigoInstitucional()->value(),
+                    ]
+                );
             }
         }
 
