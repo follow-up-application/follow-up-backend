@@ -17,14 +17,15 @@ class AlumnoResource extends JsonResource
         $alumno = $this->resource;
 
         return [
-            'id'                  => $alumno->id()->value(),
-            'first_name'          => $alumno->firstName(),
-            'last_name'           => $alumno->lastName(),
-            'dni'                 => $alumno->dni(),
-            'username'            => $alumno->username(),
-            'curso_division'      => $alumno->cursoDivisionTurno()->__toString(),
-            'fecha_nacimiento'    => $alumno->fechaNacimiento()->toDisplay(),
-            'role'                => $alumno->role()->value,
+            'id'                      => $alumno->id()->value(),
+            'first_name'              => $alumno->firstName(),
+            'last_name'               => $alumno->lastName(),
+            'dni'                     => $alumno->dni(),
+            'username'                => $alumno->username(),
+            'curso_division'          => $alumno->cursoDivisionTurno()->__toString(),
+            'curso_division_turno_id' => $alumno->cursoDivisionTurno()->id(),
+            'fecha_nacimiento'        => $alumno->fechaNacimiento()->toDisplay(),
+            'role'                    => $alumno->role()->value,
         ];
     }
 }
