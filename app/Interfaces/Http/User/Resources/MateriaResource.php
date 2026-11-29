@@ -21,6 +21,7 @@ class MateriaResource extends JsonResource
             'nombre'                => $materia->nombre(),
             'descripcion'           => $materia->descripcion(),
             'curso_division_turno_id' => $materia->cursoDivisionTurno()->id(),
+            'curso_division'        => $materia->cursoDivisionTurno()->__toString(),
             'turno'                 => $materia->turno(),
             'docente_id'            => $materia->docente()->value(),
         ];
